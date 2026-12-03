@@ -82,7 +82,7 @@
     /* Toute ligne enregistrée a une box et un plat : ce sont les deux premières parties. */
     const [boxPart, dish, ...rest] = Order.describeComposition(line.composition);
     const others = rest.filter((part) => part.value).map((part) => el('li', { text: `${part.label} : ${part.value}` }));
-    const unit = Order.formatPrice(Order.unitPrice(line.composition));
+    const unit = Order.unitPriceLabel(line.composition);
     const action = (name, text) => el('button', {
       type: 'button', class: 'button secondary', 'data-action': name, 'data-line': line.id, 'aria-label': `${text} la composition ${number}`, text,
     });
@@ -121,7 +121,7 @@
     byId('order-empty').hidden = state.lines.length > 0;
     const hasLines = state.lines.length > 0;
     setText(byId('order-total'), hasLines ? `Total : ${total} box` : '');
-    setText(byId('order-price'), hasLines ? `Total indicatif : ${Order.formatPrice(Order.totalPrice(state.lines))}` : '');
+    setText(byId('order-price'), hasLines ? `Total indicatif : ${Order.totalPriceLabel(state.lines)}` : '');
     setText(byId('order-delivery'), Order.deliveryMessage(state.lines));
     setText(alert, message);
     if (!message) alert.classList.remove('is-error');

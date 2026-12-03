@@ -7,8 +7,8 @@
 
   /* Compartiments de la box, dans l'ordre de lecture. L'eau est toujours comprise. */
   const COMPARTMENTS = Object.freeze([
-    { id: 'entree', label: 'Entrées' },
-    { id: 'salade', label: 'Salade' },
+    { id: 'compris', label: 'Entrée ou salade' },
+    { id: 'supplement', label: 'Suppléments' },
     { id: 'plat', label: 'Plat' },
     { id: 'boisson', label: 'Boisson' },
     { id: 'eau', label: 'Eau', fixed: '1 bouteille' },
@@ -62,13 +62,63 @@
     group.items.map((item) => buildChoice(section, group, item)),
   );
 
+  /* ---------- Boisson : boutons de catégorie, puis références ---------- */
+
+  const panelId = (section, category) => `${section.id}-panel-${category.id}`;
+
+  const buildCategoryButton = (section, category) => el('button', {
+    type: 'button',
+    class: 'category',
+    'data-category': category.id,
+    'aria-expanded': 'false',
+    'aria-controls': panelId(section, category),
+    text: category.name,
+  });
+
+  /* Les sous-titres ne servent que lorsqu'une catégorie réunit plusieurs groupes. */
+  function buildPanel(section, category) {
+    const groups = category.groups.map((id) => section.groups.find((group) => group.id === id));
+    const content = groups.flatMap((group) => {
+      const list = buildOptions(section, group);
+      list.setAttribute('aria-label', group.title);
+      return groups.length > 1 ? [el('h3', { class: 'group-title', text: group.title }), list] : [list];
+    });
+    const attributes = { class: 'category-panel', id: panelId(section, category), role: 'group', 'aria-label': category.name };
+    const panel = el('div', attributes, content);
+    panel.hidden = true;
+    return panel;
+  }
+
+  function buildCategories(section) {
+    const buttons = section.categories.map((category) => buildCategoryButton(section, category));
+    const panels = section.categories.map((category) => buildPanel(section, category));
+    return [el('div', { class: 'categories' }, buttons), ...panels];
+  }
+
+  function showPanel(container, open) {
+    container.querySelectorAll('button[data-category]').forEach((button) => {
+      const isOpen = button.dataset.category === open;
+      button.setAttribute('aria-expanded', String(isOpen));
+      container.querySelector(`#${button.getAttribute('aria-controls')}`).hidden = !isOpen;
+    });
+  }
+
+  function syncCategories(container, composition) {
+    const chosen = Order.drinkCategory(composition.boisson);
+    container.querySelectorAll('button[data-category]').forEach((button) => {
+      button.classList.toggle('is-selected', button.dataset.category === chosen);
+    });
+  }
+
   function buildBody(section) {
-    const lists = section.groups.map((group) => buildOptions(section, group));
+    const lists = section.categories
+      ? buildCategories(section)
+      : section.groups.map((group) => buildOptions(section, group));
     const before = [];
     const after = [];
     if (section.required) before.push(el('p', { class: 'error', id: `${section.id}-error`, 'aria-live': 'polite' }));
     if (section.dependsOn) before.push(el('p', { class: 'prompt', 'data-prompt': section.id, text: "Choisissez d'abord votre box." }));
-    if (section.max) after.push(el('p', { class: 'limit', id: `${section.id}-limit`, 'aria-live': 'polite' }));
+    if (section.excludes) after.push(el('p', { class: 'limit', id: `${section.id}-limit`, 'aria-live': 'polite' }));
     if (section.included) after.push(el('p', { class: 'included', text: section.included }));
     return [...before, ...lists, ...after];
   }
@@ -94,9 +144,10 @@
     if (event.type === 'keyup') onSelect(input.dataset.section, input.value);
   }
 
-  function bindEvents(container, { onSelect, onVariant }) {
+  function bindEvents(container, { onSelect, onVariant, togglePanel }) {
     container.addEventListener('click', (event) => {
       if (event.target.matches('input[data-section]')) onSelect(event.target.dataset.section, event.target.value);
+      else if (event.target.matches('button[data-category]')) togglePanel(event.target.dataset.category);
     });
     container.addEventListener('change', (event) => {
       if (event.target.matches('input[data-variant]')) onVariant(event.target.value);
@@ -105,17 +156,20 @@
     container.addEventListener('keyup', (event) => onSpaceKey(event, onSelect));
   }
 
-  /* Une fois le maximum atteint, les autres cases sont désactivées et le texte l'explique. */
-  function syncLimit(container, section, composition) {
-    const isFull = composition[section.id].length >= section.max;
+  /* L'article déjà compris est désactivé dans les suppléments et le texte l'explique. */
+  function syncExcluded(container, section, composition) {
     const limit = container.querySelector(`#${section.id}-limit`);
-    setText(limit, isFull ? section.maxMessage : '');
+    const items = section.groups.flatMap((group) => group.items);
+    let hasExcluded = false;
     container.querySelectorAll(`input[data-section="${section.id}"]`).forEach((input) => {
-      input.disabled = isFull && !input.checked;
+      const { includedAs } = items.find((item) => item.id === input.value);
+      input.disabled = Boolean(includedAs) && composition[section.excludes] === includedAs;
+      hasExcluded = hasExcluded || input.disabled;
       input.closest('.choice').classList.toggle('is-disabled', input.disabled);
       if (input.disabled) input.setAttribute('aria-describedby', limit.id);
       else input.removeAttribute('aria-describedby');
     });
+    setText(limit, hasExcluded ? section.excludedMessage : '');
   }
 
   /* Seuls les plats de la box choisie sont affichés. */
@@ -140,16 +194,28 @@
       });
     });
     Menu.sections.forEach((section) => {
-      if (section.max) syncLimit(container, section, composition);
+      if (section.excludes) syncExcluded(container, section, composition);
       if (section.dependsOn) syncDependentGroups(container, section, composition);
     });
   }
 
   function createSteps(container, handlers) {
     container.replaceChildren(...Menu.sections.map(buildStep));
-    bindEvents(container, handlers);
+    let openPanel = null;
+    let previous = Order.emptyComposition();
+    const setPanel = (open) => {
+      openPanel = open;
+      showPanel(container, open);
+    };
+    /* Un second appui sur la catégorie ouverte la referme. */
+    bindEvents(container, { ...handlers, togglePanel: (category) => setPanel(category === openPanel ? null : category) });
     return Object.freeze({
-      sync: (composition) => syncChoices(container, composition),
+      sync(composition) {
+        syncChoices(container, composition);
+        syncCategories(container, composition);
+        setPanel(Order.openDrinkPanel(openPanel, previous, composition));
+        previous = composition;
+      },
       focusStep(sectionId) {
         const step = container.querySelector(`#step-${sectionId}`);
         const inputs = [...step.querySelectorAll('input[data-section]')].filter((input) => !input.closest('[hidden]'));
@@ -214,7 +280,7 @@
         setText(name, values.box || 'Choisissez votre box');
         setText(byId('box-progress'), `Votre box : ${filled} choix sur ${chosenByCustomer.length}`);
         setText(byId('box-summary'), summary(values.box, values.plat, price));
-        setText(byId('box-price'), price === null ? '' : `Prix de la box : ${Order.formatPrice(price)}`);
+        setText(byId('box-price'), price === null ? '' : `Prix de la box : ${Order.unitPriceLabel(composition)}`);
         setText(byId('box-total'), total > 0 ? `Dans votre commande : ${total} box` : '');
       },
     });

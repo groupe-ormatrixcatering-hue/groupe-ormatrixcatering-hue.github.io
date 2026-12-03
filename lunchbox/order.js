@@ -11,9 +11,8 @@
   const DEFAULT_QTY = 1;
   const MAX_LINES = 15;
   const FREE_DELIVERY_MIN = 3;
-  const MAX_ENTREES = Menu.sections.find((s) => s.id === 'entree').max;
   /* La version change avec le format des compositions : les anciens brouillons sont laissés de côté. */
-  const STORAGE_KEY = 'tahraoui-lunchbox-brouillon-v2';
+  const STORAGE_KEY = 'tahraoui-lunchbox-brouillon-v5';
   const ESTIMATE_NOTICE = 'Le total est indicatif, confirmé avec le devis.';
   const WHATSAPP_NUMBER = '213564914203';
   const ORDER_EMAIL = 'ormatrixeurl@gmail.com';
@@ -33,7 +32,7 @@
 
   /* ---------- Composition d'une box ---------- */
 
-  const emptyComposition = () => ({ box: null, plat: null, variant: null, entree: [], salade: null, boisson: null, dessert: null });
+  const emptyComposition = () => ({ box: null, plat: null, variant: null, compris: null, supplement: [], boisson: null, dessert: null });
 
   /* Les plats proposés dépendent de la box choisie. */
   function availableItem(composition, section, itemId) {
@@ -46,19 +45,30 @@
   function toggleMultiple(composition, section, itemId) {
     const current = composition[section.id];
     const isChosen = current.includes(itemId);
-    if (!isChosen && current.length >= section.max) return composition;
     const wanted = isChosen ? current.filter((id) => id !== itemId) : [...current, itemId];
     const ordered = sectionItems(section).map((i) => i.id).filter((id) => wanted.includes(id));
     return { ...composition, [section.id]: ordered };
   }
 
+  const isAlreadyIncluded = (composition, section, item) => (
+    Boolean(item.includedAs) && composition[section.excludes] === item.includedAs
+  );
+
+  /* Un nouveau choix compris retire le supplément identique. */
+  function dropIncluded(composition) {
+    return Menu.sections.filter((s) => s.excludes).reduce((next, section) => ({
+      ...next,
+      [section.id]: next[section.id].filter((id) => !isAlreadyIncluded(next, section, findItem(section.id, id))),
+    }), composition);
+  }
+
   function selectOption(composition, sectionId, itemId) {
     const section = findSection(sectionId);
     const item = section && availableItem(composition, section, itemId);
-    if (!item) return composition;
+    if (!item || isAlreadyIncluded(composition, section, item)) return composition;
     if (section.multiple) return toggleMultiple(composition, section, itemId);
     const isSame = composition[sectionId] === itemId;
-    if (!section.required) return { ...composition, [sectionId]: isSame ? null : itemId };
+    if (!section.required) return dropIncluded({ ...composition, [sectionId]: isSame ? null : itemId });
     if (isSame) return composition;
     if (sectionId === 'box') return { ...composition, box: itemId, plat: null, variant: null };
     return { ...composition, [sectionId]: itemId, variant: item.variants ? item.variants[0] : null };
@@ -72,7 +82,24 @@
 
   function itemLabel(item, variant) {
     if (item.variants && variant) return `${item.name} (${variant})`;
-    return item.note ? `${item.name} (${item.note})` : item.name;
+    return item.note ? `${item.name} (${item.note})` : item.fullName || item.name;
+  }
+
+  /* ---------- Boisson : catégorie du choix et panneau ouvert ---------- */
+
+  function drinkCategory(itemId) {
+    const { categories, groups } = findSection('boisson');
+    const group = groups.find((g) => g.items.some((i) => i.id === itemId));
+    const category = group && categories.find((c) => c.groups.includes(group.id));
+    return category ? category.id : null;
+  }
+
+  /* Le panneau suit une nouvelle boisson. Retirer son choix le laisse ouvert ; une composition vidée le ferme. */
+  function openDrinkPanel(open, previous, next) {
+    /* La box est obligatoire : elle ne disparaît que lorsque la composition est réinitialisée. */
+    const isReset = Boolean(previous.box) && !next.box;
+    if (next.boisson === previous.boisson || !next.boisson) return isReset ? null : open;
+    return drinkCategory(next.boisson);
   }
 
   function describeComposition(composition) {
@@ -88,18 +115,36 @@
 
   /* ---------- Prix ---------- */
 
-  /** Prix d'une box : celui de la box (ou du plat qui le remplace), plus le supplément éventuel de la salade. */
+  /* Suppléments cochés, plus la boisson payante le cas échéant. */
+  const supplementPrice = (composition) => composition.supplement
+    .reduce((sum, id) => sum + (findItem('supplement', id)?.extra ?? 0), findItem('boisson', composition.boisson)?.extra ?? 0);
+
+  /** Prix d'une box : celui de la box (ou du plat qui le remplace), plus les suppléments. */
   function unitPrice(composition) {
     const box = findItem('box', composition.box);
     if (!box) return null;
     const dish = findItem('plat', composition.plat);
-    const salad = findItem('salade', composition.salade);
-    return (dish?.boxPrice ?? box.price) + (salad?.extra ?? 0);
+    return (dish?.boxPrice ?? box.price) + supplementPrice(composition);
   }
 
   const lineSubtotal = (line) => line.quantity * unitPrice(line.composition);
   const totalPrice = (lines) => lines.reduce((sum, line) => sum + lineSubtotal(line), 0);
   const formatPrice = (amount) => `${String(amount).replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0DA`;
+
+  /* Les libellés distinguent ce qui est compris de ce qui est en supplément. */
+  function unitPriceLabel(composition) {
+    const unit = unitPrice(composition);
+    if (unit === null) return '';
+    const extra = supplementPrice(composition);
+    if (extra === 0) return formatPrice(unit);
+    return `${formatPrice(unit)} (box ${formatPrice(unit - extra)} + suppléments ${formatPrice(extra)})`;
+  }
+
+  function totalPriceLabel(lines) {
+    const extra = lines.reduce((sum, line) => sum + line.quantity * supplementPrice(line.composition), 0);
+    const total = formatPrice(totalPrice(lines));
+    return extra === 0 ? total : `${total} (dont suppléments : ${formatPrice(extra)})`;
+  }
 
   /* ---------- Quantités et lignes ---------- */
 
@@ -267,7 +312,7 @@
       '',
       bold(`Composition ${index + 1} : ${line.quantity} box, ${box.value}`),
       ...others.filter((part) => part.value).map((part) => `- ${part.label} : ${part.value}`),
-      `Prix unitaire : ${formatPrice(unitPrice(line.composition))}`,
+      `Prix unitaire : ${unitPriceLabel(line.composition)}`,
       `Sous-total : ${formatPrice(lineSubtotal(line))}`,
     ];
   }
@@ -287,7 +332,7 @@
       ...state.lines.flatMap((line, index) => lineBlock(line, index, bold)),
       '',
       bold(`Total : ${totalBoxes(state.lines)} box`),
-      bold(`Total indicatif : ${formatPrice(totalPrice(state.lines))}`),
+      bold(`Total indicatif : ${totalPriceLabel(state.lines)}`),
       ESTIMATE_NOTICE,
       deliveryTerms(state.lines),
       ...(notes ? ['', `Remarques : ${notes}`] : []),
@@ -367,9 +412,9 @@
   }
 
   return Object.freeze({
-    QTY_MIN, QTY_MAX, DEFAULT_QTY, MAX_LINES, MAX_ENTREES, STORAGE_KEY, LIMITS, WHATSAPP_NUMBER,
-    unitPrice, lineSubtotal, totalPrice, formatPrice,
-    emptyComposition, selectOption, setVariant, describeComposition,
+    QTY_MIN, QTY_MAX, DEFAULT_QTY, MAX_LINES, STORAGE_KEY, LIMITS, WHATSAPP_NUMBER,
+    unitPrice, lineSubtotal, totalPrice, formatPrice, unitPriceLabel, totalPriceLabel,
+    emptyComposition, selectOption, setVariant, describeComposition, drinkCategory, openDrinkPanel,
     parseQuantity, stepQuantity, totalBoxes, emptyOrderMessage, deliveryMessage,
     emptyDetails, createState, saveLine, hasPendingBox, editLine, cancelEdit, removeLine, setLineQuantity,
     setDetail, isValidPhone, todayIso, formatDate, validateDetails, validateOrder,
