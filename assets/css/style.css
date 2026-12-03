@@ -185,14 +185,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
 /* ===== Services ===== */
 .services-grid { display: grid; gap: 16px; }
 @media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } .service-card:nth-child(1) { grid-column: span 2; } }
-@media (min-width: 1000px) { .services-grid { grid-template-columns: repeat(3, 1fr); } .service-card:nth-child(4) { grid-column: span 2; } }
+@media (min-width: 1000px) { .services-grid { grid-template-columns: repeat(3, 1fr); } .service-card.theme-bases-de-vie { grid-column: span 2; } .has-lunchbox .service-card.theme-bases-de-vie { grid-column: auto; } }
 .service-card { position: relative; overflow: hidden; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--cream-2); border-radius: var(--radius); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
 .service-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--red), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .service-card:hover { transform: translateY(-8px); box-shadow: 0 28px 50px -28px rgba(120,60,30,.45); border-color: var(--gold); }
 .service-card:hover::after { transform: scaleX(1); }
 .card-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cream-2); }
 @media (min-width: 640px) { .service-card:nth-child(1) .card-img { aspect-ratio: 21 / 9; } }
-@media (min-width: 1000px) { .service-card:nth-child(4) .card-img { aspect-ratio: 21 / 9; } }
+@media (min-width: 1000px) { .services-grid:not(.has-lunchbox) .service-card.theme-bases-de-vie .card-img { aspect-ratio: 21 / 9; } }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
 .service-card:hover .card-img img { transform: scale(1.09); }
 /* Diaporama de la carte Catering : 3 images en fondu enchaîné (4 s chacune) */
@@ -222,8 +222,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
 .service-card:nth-child(1) p, .service-card:nth-child(1) .link-arrow { color: #fff; }
 .service-logo { width: 88px; height: 88px; margin-top: -44px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #fff, 0 10px 24px rgba(0,0,0,.25); transition: transform .5s var(--ease); position: relative; z-index: 1; }
 .service-card:hover .service-logo { transform: rotate(-8deg) scale(1.08); }
-.service-card:nth-child(4) { background: var(--cream); }
-.service-card:nth-child(4) .service-icon { box-shadow: 0 0 0 5px var(--cream); }
+.service-card.theme-bases-de-vie { background: var(--cream); }
+.service-card.theme-bases-de-vie .service-icon { box-shadow: 0 0 0 5px var(--cream); }
 
 /* ===== Zoomable photos (shared) ===== */
 .zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; border-radius: var(--radius); background: var(--cream-2); box-shadow: 0 24px 44px -26px rgba(120,60,30,.5); }
@@ -551,3 +551,44 @@ html[dir="rtl"] .marquee-track { animation-name: marquee-rtl; }
 @keyframes marquee-rtl { to { transform: translateX(50%); } }
 html[dir="rtl"] .js [data-reveal="left"]:not(.is-in) { transform: translateX(46px); }
 html[dir="rtl"] .js [data-reveal="right"]:not(.is-in) { transform: translateX(-46px); }
+
+/* Accueil : les services ouvrent la page, sous l'en-tête fixe */
+.section.home-first { padding-top: 132px; }
+.home-first .section-head h1 { font-family: var(--f-display); font-weight: 600; font-size: var(--text-h2); letter-spacing: -.01em; color: var(--ink); }
+.home-order { margin-top: 1.6rem; }
+
+/* Accueil animé : le titre arrive, son trait se dessine, puis les photos défilent */
+.home-first .section-head { margin-bottom: 2.2rem; }
+.home-first .section-head > * { animation: rise .9s var(--ease) both; }
+.home-first .section-head > :nth-child(2) { animation-delay: .15s; }
+.home-first .section-head > :nth-child(3) { animation-delay: .3s; }
+.home-first h1 em { background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 100% / 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: underline-draw 1s var(--ease) .8s forwards; }
+html[dir="rtl"] .home-first h1 em { background-position: 100% 100%; }
+@keyframes underline-draw { to { background-size: 100% 3px; } }
+.ribbon { overflow: hidden; margin-bottom: clamp(2.2rem, 1.8rem + 2vw, 3.6rem); padding: 6px 0; animation: rise .9s var(--ease) .45s both; }
+.ribbon-track { display: flex; width: max-content; animation: ribbon-move 45s linear infinite; }
+.ribbon:hover .ribbon-track, .ribbon:focus-within .ribbon-track, .ribbon:active .ribbon-track { animation-play-state: paused; }
+.ribbon-group { display: flex; gap: 14px; padding-right: 14px; }
+.ribbon-item { position: relative; flex: none; width: clamp(200px, 24vw, 320px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); }
+.ribbon-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.ribbon-item:hover img { transform: scale(1.07); }
+.ribbon-item span { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: .55rem .9rem; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--red); font-weight: 700; font-size: .85rem; text-align: center; }
+@keyframes ribbon-move { to { transform: translateX(-50%); } }
+.has-lunchbox a[href$="#lunch-box"] .card-num { animation: badge-beat 2.4s ease-in-out infinite; }
+@keyframes badge-beat { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.09; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-first .section-head > *, .ribbon, .ribbon-track, .has-lunchbox a[href$="#lunch-box"] .card-num { animation: none; }
+  .home-first h1 em { animation: none; background-size: 100% 3px; }
+  .ribbon { overflow-x: auto; }
+  .ribbon-group[aria-hidden="true"] { display: none; }
+}
+
+/* Bouton lunch box en vert (couleur Traiteur Tahraoui) et contour « Galerie » élargi */
+.btn-green { background: #056738; color: #fff; box-shadow: 0 12px 30px -10px rgba(5,103,56,.65); }
+.btn-green:hover { background: #034426; color: #fff; }
+.home-first .home-order { margin: 0 0 1.6rem; }
+.nav a.nav-pill:not(.btn) { padding: .55rem 1.15rem; line-height: 1.4; white-space: nowrap; }
+.nav .btn { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1199px) { .nav { gap: .7rem; } .nav .nav-cta { padding: .6rem .75rem; font-size: .66rem; letter-spacing: .04em; } .nav a:not(.btn) { letter-spacing: .03em; } .site-header .brand img { max-width: 72px; height: auto; } }
+/* Menu du téléphone : sans flou sur l’en-tête ouvert, le menu couvre bien tout l’écran */
+.site-header.menu-open, .site-header.menu-open.header-solid, .site-header.menu-open.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; }

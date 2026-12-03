@@ -25,12 +25,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=33">
+  <link rel="stylesheet" href="assets/css/style.css?v=37">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="site-header" id="top">
+<header class="site-header header-solid" id="top">
   <div class="progress" aria-hidden="true"></div>
   <div class="container header-inner">
     <a href="index.html" class="brand" aria-label="Or Matrix, accueil">
@@ -41,6 +41,7 @@
       <a href="index.html#services">Services</a>
       <a href="galerie.html" class="nav-pill">Galerie</a>
       <a href="#contact">Contact</a>
+      <a href="catering.html#lunch-box" class="btn btn-green nav-cta">Commander des lunch box</a>
       <div class="lang-switch" role="group" aria-label="Langue"><a href="index.html" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="en/index.html" hreflang="en" lang="en">EN</a><a href="ar/index.html" hreflang="ar" lang="ar">عربي</a></div>
       <a href="#services" class="btn btn-red nav-cta">Demander un devis</a>
     </nav>
@@ -52,39 +53,38 @@
 
 <main>
 
-  <section class="hero">
-    <div class="hero-media" id="heroMedia">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero.jpg">
-        <source src="assets/video/hero.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <p class="eyebrow">EURL Or Matrix · Events Organisation · Alger</p>
-      <h1>L'excellence <em>au service</em> de vos événements</h1>
-      <p class="hero-lead">Votre partenaire de confiance pour l'organisation d'événements de luxe : de la table à la logistique, notre équipe s'occupe de chaque détail avec précision.</p>
-      <div class="hero-actions">
-        <a href="#services" class="btn btn-red">Découvrir nos services</a>
-        <a href="tel:+213549075773" class="btn btn-ghost">Nous appeler</a>
-      </div>
-    </div>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track"><div class="marquee-group"><span>Traiteur Tahraoui, catering &amp; approvisionnement</span><span>Location de chapiteaux</span><span>Location de voitures</span><span>Bases de vie</span><span>Location d’engins</span><span>Ambulances</span><span>Nettoyage &amp; désinfection</span></div>
-        <div class="marquee-group"><span>Traiteur Tahraoui, catering &amp; approvisionnement</span><span>Location de chapiteaux</span><span>Location de voitures</span><span>Bases de vie</span><span>Location d’engins</span><span>Ambulances</span><span>Nettoyage &amp; désinfection</span></div>
-        <div class="marquee-group"><span>Traiteur Tahraoui, catering &amp; approvisionnement</span><span>Location de chapiteaux</span><span>Location de voitures</span><span>Bases de vie</span><span>Location d’engins</span><span>Ambulances</span><span>Nettoyage &amp; désinfection</span></div>
-        <div class="marquee-group"><span>Traiteur Tahraoui, catering &amp; approvisionnement</span><span>Location de chapiteaux</span><span>Location de voitures</span><span>Bases de vie</span><span>Location d’engins</span><span>Ambulances</span><span>Nettoyage &amp; désinfection</span></div>
-        </div>
-    </div>
-  </section>
-
-  <section class="section" id="services">
+  <section class="section home-first" id="services">
     <div class="container">
       <div class="section-head" data-reveal="up">
-        <p class="eyebrow">Nos services</p>
-        <h2>Tout votre événement, <em>un seul interlocuteur</em></h2>
+        <a href="catering.html#lunch-box" class="btn btn-green home-order">Commander des lunch box</a>
+        <h1>Tout votre événement, <em>un seul interlocuteur</em></h1>
         <p class="section-lead">Choisissez un service pour voir les détails, les photos et demander votre devis.</p>
       </div>
-      <div class="services-grid">
+    </div>
+    <div class="ribbon" dir="ltr">
+      <div class="ribbon-track"><div class="ribbon-group">
+          <a class="ribbon-item theme-catering" href="catering.html" dir="ltr"><img src="assets/img/p-couscous-terre-cuite.jpg" alt="" decoding="async"><span>Traiteur Tahraoui</span></a>
+          <a class="ribbon-item theme-chapiteaux" href="chapiteaux.html" dir="ltr"><img src="assets/img/card-chapiteaux.jpg" alt="" decoding="async"><span>Location de chapiteaux</span></a>
+          <a class="ribbon-item theme-voitures" href="voitures.html" dir="ltr"><img src="assets/img/voiture-tiguan.jpg" alt="" decoding="async"><span>Location de voitures</span></a>
+          <a class="ribbon-item theme-catering" href="catering.html" dir="ltr"><img src="assets/img/p-seffa-fruits-secs.jpg" alt="" decoding="async"><span>Traiteur Tahraoui</span></a>
+          <a class="ribbon-item theme-bases-de-vie" href="bases-de-vie.html" dir="ltr"><img src="assets/img/svc-bases-de-vie-main.jpg" alt="" decoding="async"><span>Installation de bases de vie</span></a>
+          <a class="ribbon-item theme-engins" href="engins.html" dir="ltr"><img src="assets/img/svc-engins-chariot-face.jpg" alt="" decoding="async"><span>Location d’engins</span></a>
+          <a class="ribbon-item theme-ambulances" href="ambulances.html" dir="ltr"><img src="assets/img/svc-ambulances-card.jpg" alt="" decoding="async"><span>Location d’ambulances</span></a>
+          <a class="ribbon-item theme-nettoyage" href="nettoyage.html" dir="ltr"><img src="assets/img/svc-nettoyage-1.jpg" alt="" decoding="async"><span>Nettoyage &amp; désinfection</span></a>
+        </div><div class="ribbon-group" aria-hidden="true">
+          <a class="ribbon-item theme-catering" href="catering.html" dir="ltr" tabindex="-1"><img src="assets/img/p-couscous-terre-cuite.jpg" alt="" decoding="async"><span>Traiteur Tahraoui</span></a>
+          <a class="ribbon-item theme-chapiteaux" href="chapiteaux.html" dir="ltr" tabindex="-1"><img src="assets/img/card-chapiteaux.jpg" alt="" decoding="async"><span>Location de chapiteaux</span></a>
+          <a class="ribbon-item theme-voitures" href="voitures.html" dir="ltr" tabindex="-1"><img src="assets/img/voiture-tiguan.jpg" alt="" decoding="async"><span>Location de voitures</span></a>
+          <a class="ribbon-item theme-catering" href="catering.html" dir="ltr" tabindex="-1"><img src="assets/img/p-seffa-fruits-secs.jpg" alt="" decoding="async"><span>Traiteur Tahraoui</span></a>
+          <a class="ribbon-item theme-bases-de-vie" href="bases-de-vie.html" dir="ltr" tabindex="-1"><img src="assets/img/svc-bases-de-vie-main.jpg" alt="" decoding="async"><span>Installation de bases de vie</span></a>
+          <a class="ribbon-item theme-engins" href="engins.html" dir="ltr" tabindex="-1"><img src="assets/img/svc-engins-chariot-face.jpg" alt="" decoding="async"><span>Location d’engins</span></a>
+          <a class="ribbon-item theme-ambulances" href="ambulances.html" dir="ltr" tabindex="-1"><img src="assets/img/svc-ambulances-card.jpg" alt="" decoding="async"><span>Location d’ambulances</span></a>
+          <a class="ribbon-item theme-nettoyage" href="nettoyage.html" dir="ltr" tabindex="-1"><img src="assets/img/svc-nettoyage-1.jpg" alt="" decoding="async"><span>Nettoyage &amp; désinfection</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="services-grid has-lunchbox">
         <a class="service-card theme-catering" href="catering.html" data-reveal="up">
           <div class="card-img is-slideshow"><img src="assets/img/card-catering.jpg" alt="" loading="lazy" decoding="async"><img src="assets/img/card-catering-avions.jpg" alt="" loading="lazy" decoding="async"><img src="assets/img/card-catering-hotels.jpg" alt="" loading="lazy" decoding="async"><img src="assets/img/card-catering-produits.jpg" alt="" loading="lazy" decoding="async"><span class="card-num">01</span></div>
           <div class="card-body">
@@ -93,6 +93,15 @@
             <span class="collab">En collaboration avec Or Matrix</span>
             <p>Traiteur, catering et approvisionnement : mariages et réceptions, avions, aéroports, navires, ports, hôtels, entreprises et chantiers, avec des produits frais livrés à chaque escale.</p>
             <span class="link-arrow">Voir le service</span>
+          </div>
+        </a>
+        <a class="service-card theme-catering" href="catering.html#lunch-box" data-reveal="up">
+          <div class="card-img"><img src="assets/img/p-lunch-box-cartons.jpg" alt="" loading="lazy" decoding="async"><span class="card-num">Commande en ligne</span></div>
+          <div class="card-body">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM3 9l2-4h14l2 4M9 13h6"/></svg></div>
+            <h3>Lunch box, commande en ligne</h3>
+            <p>Composez vos lunch box et envoyez la commande sur WhatsApp. Livraison à Alger, gratuite dès 3 box.</p>
+            <span class="link-arrow">Commander</span>
           </div>
         </a>
         <a class="service-card theme-chapiteaux" href="chapiteaux.html" data-reveal="up">
@@ -117,7 +126,7 @@
           <div class="card-img"><img src="assets/img/svc-bases-de-vie-main.jpg" alt="" loading="lazy" decoding="async"><span class="card-num">04</span></div>
           <div class="card-body">
             <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 10h8v10H3zM13 6h8v14h-8zM6 14h2M16 10h2M16 14h2"/></svg></div>
-            <h3>Bases de vie</h3>
+            <h3>Installation de bases de vie</h3>
             <p>Hébergement, restauration et transports : espaces de vie, de travail et d'hygiène pour vos équipes de chantier.</p>
             <ul class="hl-tags"><li>Hébergement</li><li>Restauration</li><li>Transports</li></ul>
             <span class="link-arrow">Voir le service</span>
@@ -136,7 +145,7 @@
           <div class="card-img"><img src="assets/img/svc-ambulances-card.jpg" alt="" loading="lazy" decoding="async"><span class="card-num">06</span></div>
           <div class="card-body">
             <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 16V9h11l3 4h4v3M3 16h18M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 11v3M6.5 12.5h3"/></svg></div>
-            <h3>Ambulances</h3>
+            <h3>Location d’ambulances</h3>
             <p>Ambulances équipées et transferts médicalisés pour vos événements et vos chantiers.</p>
             <span class="link-arrow">Voir le service</span>
           </div>
@@ -227,7 +236,7 @@
   <button class="lb-next" aria-label="Suivant">›</button>
 </div>
 
-<script src="assets/js/data.js?v=33"></script>
-<script src="assets/js/main.js?v=33"></script>
+<script src="assets/js/data.js?v=37"></script>
+<script src="assets/js/main.js?v=37"></script>
 </body>
 </html>
