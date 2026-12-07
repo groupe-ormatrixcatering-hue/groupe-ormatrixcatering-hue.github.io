@@ -19,6 +19,7 @@
     item('viande-rouge', 'Box Viande rouge', { price: 2200 }),
     item('poisson', 'Box Poisson', { price: 2500 }),
     item('traditionnel', 'Box Traditionnel', { price: 1500 }),
+    item('sandwich', 'Box Sandwich', { price: 1200 }),
   ];
 
   /* Une seule entrée ou salade est comprise dans le prix de la box. */
@@ -96,6 +97,11 @@
     item('3dja-merguez', '3dja merguez'),
     item('3dja-viande', '3dja viande hachée'),
     item('tadjine-chwa', 'Tadjine chwa'),
+  ];
+
+  const sandwich = [
+    item('sandwich-viande', 'Sandwich complet viande'),
+    item('sandwich-escalope', 'Sandwich complet escalope'),
   ];
 
   /* `name` s'affiche dans le choix, `fullName` dans la commande. */
@@ -196,6 +202,7 @@
         group('viande-rouge', 'Viande rouge', viandeRouge),
         group('poisson', 'Poisson', poisson),
         group('traditionnel', 'Traditionnel', traditionnel),
+        group('sandwich', 'Sandwich', sandwich),
       ],
     }),
     single('compris', 'Entrée ou salade comprise', compris),
