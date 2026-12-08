@@ -19,7 +19,7 @@
     item('viande-rouge', 'Box Viande rouge', { price: 2200 }),
     item('poisson', 'Box Poisson', { price: 2500 }),
     item('traditionnel', 'Box Traditionnel', { price: 1500 }),
-    item('sandwich', 'Box Sandwich', { price: 1200 }),
+    item('sandwich', 'Box Sandwich', { price: 900 }),
   ];
 
   /* Une seule entrée ou salade est comprise dans le prix de la box. */
