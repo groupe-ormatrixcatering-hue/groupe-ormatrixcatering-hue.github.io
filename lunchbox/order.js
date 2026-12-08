@@ -10,7 +10,7 @@
   const QTY_MAX = 999;
   const DEFAULT_QTY = 1;
   const MAX_LINES = 15;
-  const FREE_DELIVERY_MIN = 5;
+  const ORDER_MIN_BOXES = 5;
   /* La version change avec le format des compositions : les anciens brouillons sont laissés de côté. */
   const STORAGE_KEY = 'tahraoui-lunchbox-brouillon-v5';
   const ESTIMATE_NOTICE = 'Le total est indicatif, confirmé avec le devis.';
@@ -158,22 +158,16 @@
   const stepQuantity = (quantity, delta) => Math.min(QTY_MAX, Math.max(QTY_MIN, quantity + delta));
   const totalBoxes = (lines) => lines.reduce((sum, line) => sum + line.quantity, 0);
 
-  const emptyOrderMessage = (lines) => (lines.length === 0 ? 'Ajoutez au moins une box à votre commande.' : '');
+  const emptyOrderMessage = (lines) => {
+    const missing = ORDER_MIN_BOXES - totalBoxes(lines);
+    return missing > 0 ? `Commande à partir de ${ORDER_MIN_BOXES} box : ajoutez encore ${missing} box.` : '';
+  };
 
-  /* ---------- Livraison : information seulement, aucune commande n'est bloquée ---------- */
+  /* ---------- Livraison : toujours gratuite ; la commande commence à ORDER_MIN_BOXES box ---------- */
 
-  const hasFreeDelivery = (lines) => totalBoxes(lines) >= FREE_DELIVERY_MIN;
+  const deliveryMessage = (lines) => (emptyOrderMessage(lines) ? '' : 'Livraison gratuite.');
 
-  function deliveryMessage(lines) {
-    if (lines.length === 0) return '';
-    if (hasFreeDelivery(lines)) return 'Livraison gratuite.';
-    return `Ajoutez encore ${FREE_DELIVERY_MIN - totalBoxes(lines)} box pour la livraison gratuite.`;
-  }
-
-  function deliveryTerms(lines) {
-    if (hasFreeDelivery(lines)) return 'Livraison : gratuite';
-    return `Livraison : gratuite à partir de ${FREE_DELIVERY_MIN} box, conditions confirmées avec le devis`;
-  }
+  const deliveryTerms = () => 'Livraison : gratuite';
 
   const emptyDetails = () => ({ societe: '', contact: '', telephone: '', date: '', lieu: '', remarques: '' });
 
@@ -334,7 +328,7 @@
       bold(`Total : ${totalBoxes(state.lines)} box`),
       bold(`Total indicatif : ${totalPriceLabel(state.lines)}`),
       ESTIMATE_NOTICE,
-      deliveryTerms(state.lines),
+      deliveryTerms(),
       ...(notes ? ['', `Remarques : ${notes}`] : []),
     ].join('\n');
   }
