@@ -10,7 +10,7 @@
   const QTY_MAX = 999;
   const DEFAULT_QTY = 1;
   const MAX_LINES = 15;
-  const FREE_DELIVERY_MIN = 3;
+  const FREE_DELIVERY_MIN = 5;
   /* La version change avec le format des compositions : les anciens brouillons sont laissés de côté. */
   const STORAGE_KEY = 'tahraoui-lunchbox-brouillon-v5';
   const ESTIMATE_NOTICE = 'Le total est indicatif, confirmé avec le devis.';
