@@ -620,3 +620,5 @@ html[dir="rtl"] .gf-new span { letter-spacing: 0; }
 .gf-badge, .gf-new span { animation: gf-blink 1s ease-in-out infinite; }
 @keyframes gf-blink { 0%, 45% { opacity: 1; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 0 22px 6px rgba(232,25,44,.85); } 55%, 100% { opacity: .25; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .gf-badge, .gf-new span { animation: none; } }
+.gf-home { margin: 0 0 1.2rem; }
+.gf-home .btn { border: 2px solid #e8192c; white-space: nowrap; }
