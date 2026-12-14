@@ -19,7 +19,7 @@
     item('viande-rouge', 'Box Viande rouge', { price: 2200 }),
     item('poisson', 'Box Poisson', { price: 2500 }),
     item('traditionnel', 'Box Traditionnel', { price: 1500 }),
-    item('sandwich', 'Box Sandwich', { price: 900 }),
+    item('sandwich', 'Box Sandwich', { price: 700 }),
   ];
 
   /* Une seule entrée ou salade est comprise dans le prix de la box. */
@@ -102,6 +102,11 @@
   const sandwich = [
     item('sandwich-viande', 'Sandwich complet viande'),
     item('sandwich-escalope', 'Sandwich complet escalope'),
+    item('sandwich-poulet-pane', 'Sandwich poulet pané'),
+    item('sandwich-kebda', 'Sandwich kebda'),
+    item('sandwich-poulet-marine', 'Sandwich poulet mariné'),
+    item('sandwich-tacos', 'Tacos', { note: '900 DA', boxPrice: 900, ...variants('Viande', 'Poulet', 'Poulet gratiné', 'Viande gratinée') }),
+    item('sandwich-fajitas', 'Fajitas', { note: '800 DA', boxPrice: 800, ...variants('Viande', 'Poulet', 'Poulet gratiné', 'Viande gratinée') }),
   ];
 
   /* `name` s'affiche dans le choix, `fullName` dans la commande. */

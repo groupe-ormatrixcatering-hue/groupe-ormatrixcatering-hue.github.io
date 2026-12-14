@@ -60,6 +60,7 @@
       <h1>Traiteur <em>Tahraoui</em>, catering &amp; approvisionnement</h1>
       <p class="collab collab-hero">En collaboration avec Or Matrix</p>
       <div><a href="#lunch-box" class="btn btn-ghost-solid">Composez vos lunch box</a></div>
+      <div class="gf-hero"><a href="#box-sans-gluten" class="btn btn-ghost-solid"><span class="gf-badge">★ Nouveau</span>Box Sans Gluten</a></div>
       <p class="s-lead">Traiteur Tahraoui, en collaboration avec Or Matrix : une cuisine généreuse pour tous vos événements, et un service de catering et d'approvisionnement au service de vos escales : nous approvisionnons les aéroports, les ports, les navires, les avions et les hôtels en repas et en produits frais, sains et de qualité, livrés à chaque escale. Qualité, fraîcheur, sécurité.</p>
       <div class="hero-actions">
         <a href="#devis" class="btn btn-ghost-solid">Demander un devis</a>
@@ -113,6 +114,41 @@
       <iframe src="lunchbox/index.html?integre=1" title="Composez vos lunch box" loading="lazy" style="display:block;width:100%;height:85vh;border:0"></iframe>
     </div>
   </section>
+
+  <section class="section gf-section" id="box-sans-gluten" aria-labelledby="gf-title">
+    <div class="container">
+      <div class="section-head" data-reveal="up">
+        <p class="gf-new"><span>★ Nouveau ★</span></p>
+        <h2 id="gf-title">La Box <em>Sans Gluten</em></h2>
+        <p class="gf-hook">Nouveau : le sans gluten s’invite dans tous nos formats de box.</p>
+        <p class="section-lead">Pensé pour les personnes cœliaques, les intolérants au gluten et la sensibilité au gluten non cœliaque. Tous les menus de toutes nos box peuvent être préparés sans gluten, à la demande et sur commande : accompagnements, sauces, pains, liants et barquettes sont adaptés.</p>
+        <div class="chips"><span class="chip">Lunch box</span><span class="chip">Barquettes individuelles</span><span class="chip">Plateaux-repas</span><span class="chip">Plats traiteur</span></div>
+      </div>
+      <p class="menu-title">Exemples de menus déclinables</p>
+      <ul class="gf-grid">
+        <li data-reveal="up"><strong>Volaille</strong><span>Poulet rôti, escalope grillée, poulet à la crème avec sauce liée sans farine de blé</span></li>
+        <li data-reveal="up"><strong>Viande rouge</strong><span>Filet grillé, côte d’agneau, rôti de veau, steak haché sans chapelure</span></li>
+        <li data-reveal="up"><strong>Poisson &amp; fruits de mer</strong><span>Dorade grillée, crevettes en sauce, paella, filet de poisson à la panure sans gluten</span></li>
+        <li data-reveal="up"><strong>Plats traditionnels revisités</strong><span>Couscous de maïs ou de riz, chtitha djadj, djelbana aux boulettes sans chapelure, chorba au riz à la place du frik</span></li>
+        <li data-reveal="up"><strong>Salades &amp; accompagnements</strong><span>Salade algérienne, salade César sans croûtons et sauce adaptée, riz, légumes, purée</span></li>
+        <li data-reveal="up"><strong>Sandwich</strong><span>Sandwich viande, escalope, poulet mariné ou kebda dans un pain sans gluten</span></li>
+      </ul>
+      <p class="gf-note">Signalez-nous votre sensibilité à la commande : nous confirmons avec vous les ingrédients et les conditions de préparation avant validation.</p>
+      <div class="gf-actions">
+        <a href="#devis" class="btn btn-red" data-gf-prefill="Box Sans Gluten. Menu souhaité : ">Demander une Box Sans Gluten</a>
+        <a href="https://wa.me/213549075773?text=Box%20Sans%20Gluten.%20Menu%20souhait%C3%A9%20%3A%20" class="btn btn-gf-wa" target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M16 6.5a9.5 9.5 0 0 0-8.2 14.3L6.5 25.5l4.8-1.3A9.5 9.5 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.4 11.2c.3-.3.7-.3.9 0l.9 1.6c.1.3.1.6-.1.8l-.5.6c.8 1.5 1.9 2.5 3.4 3.2l.6-.6c.2-.2.5-.3.8-.1l1.6.9c.3.2.3.6 0 .9-.7.8-1.7 1.1-2.7.8-3-1-5-3-5.9-5.9-.2-.9.1-1.8.9-2.6z" fill="#fff"/></svg></span>Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <script>
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('[data-gf-prefill]');
+    var field = document.querySelector('#contactForm textarea[name="message"]');
+    if (!link || !field) return;
+    var text = link.getAttribute('data-gf-prefill');
+    if (field.value.indexOf(text) === -1) field.value = text + (field.value ? '\n' + field.value : '');
+  });
+  </script>
 
   <section class="section collab-section">
     <div class="container">
