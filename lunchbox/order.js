@@ -158,9 +158,13 @@
   const stepQuantity = (quantity, delta) => Math.min(QTY_MAX, Math.max(QTY_MIN, quantity + delta));
   const totalBoxes = (lines) => lines.reduce((sum, line) => sum + line.quantity, 0);
 
+  /* Une commande faite uniquement de plats sans minimum part dès 1 box. */
+  const isExempt = (lines) => lines.length > 0
+    && lines.every((line) => findItem('plat', line.composition.plat)?.noMinimum);
+
   const emptyOrderMessage = (lines) => {
     const missing = ORDER_MIN_BOXES - totalBoxes(lines);
-    return missing > 0 ? `Commande à partir de ${ORDER_MIN_BOXES} box : ajoutez encore ${missing} box.` : '';
+    return missing > 0 && !isExempt(lines) ? `Commande à partir de ${ORDER_MIN_BOXES} box : ajoutez encore ${missing} box.` : '';
   };
 
   /* ---------- Livraison : toujours gratuite ; la commande commence à ORDER_MIN_BOXES box ---------- */

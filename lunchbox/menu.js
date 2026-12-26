@@ -65,7 +65,7 @@
   ];
 
   const viandeRouge = [
-    item('mchwi-agneau', "M'chwi d'agneau", { note: '3 800 DA', boxPrice: 3800 }),
+    item('mchwi-agneau', "M'chwi d'agneau", { note: '3 800 DA', boxPrice: 3800, noMinimum: true }),
     item('steak-hache', 'Steak haché'),
     item('cote-agneau', "Côte d'agneau"),
     item('roti-veau', 'Rôti de veau'),
