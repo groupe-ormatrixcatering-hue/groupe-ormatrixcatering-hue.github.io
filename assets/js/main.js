@@ -1,6 +1,24 @@
 (function () {
   'use strict';
 
+  // Google Ads : clics Appeler et WhatsApp
+  var ADS = 'AW-18587985917';
+  var dl = window.dataLayer = window.dataLayer || [];
+  var gtag = window.gtag = function () { dl.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ADS);
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS;
+  document.head.appendChild(tag);
+  var adsWhatsApp = function () { gtag('event', 'conversion', { send_to: ADS + '/GqGLCLrxvNYdEP3PuJ9F' }); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (/^tel:/i.test(a.href)) gtag('event', 'conversion', { send_to: ADS + '/vyrZCLfxvNYdEP3PuJ9F' });
+    else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(a.href)) adsWhatsApp();
+  }, true);
+  
   var EMAIL = 'ormatrixeurl@gmail.com';
   var STAGGER_MS = 70;
   var STAGGER_MAX = 5;
@@ -195,6 +213,7 @@
       if (!req || !waNumber) return;
       var text = I.greeting + '\n' + req.subject + '\n\n' + req.body;
       window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      adsWhatsApp();
       note.textContent = I.waOpened;
     });
     var mailBtn = $('[data-mail]', form);
